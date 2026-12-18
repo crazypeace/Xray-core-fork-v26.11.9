@@ -214,12 +214,12 @@ func Server(ctx context.Context, conn net.Conn, config *Config) (*Conn, error) {
 			}
 			var peerPub []byte
 			for _, keyShare := range hs.clientHello.keyShares {
-				if keyShare.group == X25519 && len(keyShare.data) == 32 {
-					peerPub = keyShare.data
-					break
-				}
 				if keyShare.group == X25519MLKEM768 && len(keyShare.data) == mlkem.EncapsulationKeySize768+32 {
 					peerPub = keyShare.data[mlkem.EncapsulationKeySize768:]
+					continue
+				}
+				if keyShare.group == X25519 && len(keyShare.data) == 32 {
+					peerPub = keyShare.data
 					break
 				}
 			}
